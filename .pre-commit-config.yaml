@@ -1,49 +1,49 @@
 ---
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.0.1
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
       - id: check-case-conflict
       - id: check-executables-have-shebangs
       - id: check-merge-conflict
       - id: check-yaml
-        name: Check yaml files
+        name: check yaml files
       - id: trailing-whitespace
-        name: Check trailing whitespace
+        name: check trailing whitespace
         args: [--markdown-linebreak-ext=md]
   - repo: https://github.com/adrienverge/yamllint.git
-    rev: v1.26.3
+    rev: v1.38.0
     hooks:
       - id: yamllint
-        name: Check yaml files (yamllint)
+        name: check yaml files (yamllint)
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.1.0
+    rev: v2.4.3
     hooks:
       - id: codespell
-        name: Checks for common misspellings in text files
+        name: check for common misspellings in text files
         entry: codespell
         language: python
         types: [text]
   - repo: local
     hooks:
       - id: docker-markdownlint
-        name: Run markdownlint with docker
+        name: run markdownlint with docker
         entry: markdownlint/markdownlint -r "~MD013"
         language: docker_image
         types: [markdown]
       - id: docker-shell-shfmt
-        name: Run shfmt with docker
+        name: run shfmt with docker
         entry: mvdan/shfmt:latest -d -i 2 -ci
         language: docker_image
         types: [shell]
       - id: docker-shell-lint
-        name: Run shellcheck with docker
+        name: run shellcheck with docker
         language: docker_image
         entry: koalaman/shellcheck:stable
         types: [shell]
       - id: docker-prettier
-        name: Run prettier with docker
+        name: run prettier with docker
         entry: tmknom/prettier:latest -l
         language: docker_image
         files: "\\.(\
@@ -59,7 +59,7 @@ repos:
           |yaml|yml\
           )$"
       - id: docker-lychee
-        name: Run lychee on markdown files with docker
+        name: run lychee on markdown files with docker
         entry: lycheeverse/lychee
         language: docker_image
         types: [markdown]
